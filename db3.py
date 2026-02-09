@@ -1,0 +1,15 @@
+import sqlite3
+
+
+connection = sqlite3.connect('zoo.gb')
+cursor = connection.cursor()
+cursor.execute("DELETE *FROM animals WHERE name = 'попугай'")
+
+connection.commit()
+
+cursor.execute("SELECT * FROM animals")
+rows = cursor.fetchall()
+
+for row in rows:
+    print(row)
+connection.close()
